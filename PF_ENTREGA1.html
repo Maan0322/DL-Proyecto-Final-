@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -61,7 +61,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Revisión de literatura" href="PF_literatura.html" />
-    <link rel="prev" title="Clasificación automatizada multietiqueta de enfermedades torácicas en radiografías de tórax mediante deep learning" href="PF_intro.html" />
+    <link rel="prev" title="Introducción" href="PF_intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -169,7 +169,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="PF_intro.html">
-                    Clasificación automatizada multietiqueta de enfermedades torácicas en radiografías de tórax mediante deep learning
+                    Introducción
                 </a>
             </li>
         </ul>
@@ -3087,47 +3087,6 @@ Shapes encontrados: {(1024, 1024, 4), (1024, 1024)}
 </div>
 <p>La distribución de modos muestra que la gran mayoría de las imágenes se encuentran en escala de grises (<em>L</em>), con 111 585 registros, mientras que únicamente 519 imágenes están en formato <em>RGBA</em>.</p>
 <p>Esta marcada desproporción indica que el dataset es predominantemente monocanal, por lo que las imágenes en <em>RGBA</em> constituyen una minoría que requiere conversión a escala de grises para asegurar homogeneidad en el preprocesamiento y evitar inconsistencias durante el entrenamiento de los modelos.</p>
-<p>Así que, con el fin de garantizar homogeneidad en el conjunto de datos y asegurar consistencia en el procesamiento posterior, se procede a convertir todas las imágenes a escala de grises. Esta transformación permite unificar el número de canales, reducir la complejidad computacional y evitar posibles inconsistencias derivadas de la presencia del canal alfa en las imágenes originalmente en formato RGBA.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
-
-<span class="n">mode_counts_after</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
-
-<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;image_path&quot;</span><span class="p">]:</span> 
-    <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;L&quot;</span><span class="p">)</span>
-
-<span class="n">mode_counts_after</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Counter()
-</pre></div>
-</div>
-</div>
-</div>
-<p>Posteriormente, se verifica que todas las imágenes se encuentren efectivamente en el mismo formato, confirmando la correcta aplicación del proceso de conversión y asegurando uniformidad estructural antes de continuar con las etapas de análisis y modelado.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">modes</span> <span class="o">=</span> <span class="p">[]</span>
-
-<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;image_path&quot;</span><span class="p">]:</span>
-    <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="n">modes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
-
-<span class="n">mode_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">mode_counts</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Counter({&#39;L&#39;: 111585, &#39;RGBA&#39;: 519})
-</pre></div>
-</div>
-</div>
-</div>
 </section>
 <section id="analisis-descriptivo-de-imagenes">
 <h2><strong>3. Análisis descriptivo de imágenes</strong><a class="headerlink" href="#analisis-descriptivo-de-imagenes" title="Link to this heading">#</a></h2>
@@ -3620,7 +3579,7 @@ Shapes encontrados: {(1024, 1024, 4), (1024, 1024)}
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><strong>Clasificación automatizada multietiqueta de enfermedades torácicas en radiografías de tórax mediante deep learning</strong></p>
+        <p class="prev-next-title"><strong>Introducción</strong></p>
       </div>
     </a>
     <a class="right-next"
