@@ -1,0 +1,8 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: PF_intro
+chapters:
+- file: PF_ENTREGA1
+- file: PF_literatura
