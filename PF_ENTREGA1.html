@@ -447,17 +447,17 @@ document.write(`
 <h2><strong>Librerías y modulos necesarios</strong><a class="headerlink" href="#librerias-y-modulos-necesarios" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>  <span class="c1"># Módulo para interactuar con el sistema operativo (gestión de archivos y directorios).</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>  <span class="c1"># Módulo para trabajar con expresiones regulares (búsqueda y manipulación de cadenas de texto).</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>  <span class="c1"># OpenCV, usado para procesamiento de imágenes y visión por computadora.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>  <span class="c1"># Módulo para buscar archivos que coincidan con un patrón especificado.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>  <span class="c1"># Módulo para manejar advertencias.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>  <span class="c1"># Biblioteca para trabajar con arreglos numéricos y operaciones matemáticas eficientes.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>  <span class="c1"># Librería para manipulación y análisis de datos estructurados en DataFrames.</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span> <span class="c1"># Función para buscar archivos que coincidan con un patrón especificado.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>  <span class="c1"># Extensión de Matplotlib con estilos mejorados y gráficos estadísticos.</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>  <span class="c1"># Herramienta para crear gráficos estáticos y visualizaciones.</span>
-<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>  <span class="c1"># Ignorar advertencias.</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>  
+<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span> 
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span> 
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>  
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span> 
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">chi2_contingency</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
@@ -952,7 +952,7 @@ memory usage: 7.7+ MB
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tabla_frecuencia_categorica</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columna</span><span class="p">):</span>
 
-    <span class="c1"># Frecuencia absoluta (incluye NA)</span>
+    <span class="c1"># Frecuencia absoluta </span>
     <span class="n">frecuencia</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">columna</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     
     <span class="c1"># Construcción de tabla</span>
@@ -1407,7 +1407,7 @@ memory usage: 7.7+ MB
     <span class="n">class_counts</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
     <span class="n">labels</span><span class="o">=</span><span class="n">class_counts</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
     <span class="n">autopct</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%1.1f%%</span><span class="s1">&#39;</span><span class="p">,</span>
-    <span class="n">colors</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span>   <span class="c1"># ← MISMA PALETA</span>
+    <span class="n">colors</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span>   
     <span class="n">startangle</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span>
     <span class="n">wedgeprops</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;edgecolor&#39;</span><span class="p">:</span> <span class="s1">&#39;black&#39;</span><span class="p">}</span>
 <span class="p">)</span>
@@ -1510,7 +1510,7 @@ memory usage: 7.7+ MB
     <span class="n">class_counts</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
     <span class="n">labels</span><span class="o">=</span><span class="n">class_counts</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
     <span class="n">autopct</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%1.1f%%</span><span class="s1">&#39;</span><span class="p">,</span>
-    <span class="n">colors</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span>   <span class="c1"># ← MISMA PALETA</span>
+    <span class="n">colors</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span>   
     <span class="n">startangle</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span>
     <span class="n">wedgeprops</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;edgecolor&#39;</span><span class="p">:</span> <span class="s1">&#39;black&#39;</span><span class="p">}</span>
 <span class="p">)</span>
@@ -2901,7 +2901,7 @@ memory usage: 7.7+ MB
 <p>Se obtiene el total de imagenes que se encuntra en las carpetas: <code class="docutils literal notranslate"><span class="pre">112.120</span> <span class="pre">imágenes</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mapear nombre → ruta real</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mapear nombre → ruta</span>
 <span class="n">df</span><span class="p">[</span><span class="s2">&quot;image_path&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Image Index&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">image_dict</span><span class="p">)</span>
 
 <span class="c1"># Eliminar registros cuya imagen no exista</span>
@@ -3043,7 +3043,7 @@ memory usage: 7.7+ MB
 <span class="n">modes</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">shapes</span> <span class="o">=</span> <span class="p">[]</span>
 
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">):</span>  <span class="c1"># revisa las primeras 20</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">):</span>  
     <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;image_path&quot;</span><span class="p">])</span>
     <span class="n">modes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
     <span class="n">shapes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">img</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -3319,10 +3319,6 @@ Shapes encontrados: {(1024, 1024, 4), (1024, 1024)}
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">plot_first_image_intensity_map</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Toma la primera imagen del DataFrame (columna &#39;image_path&#39;)</span>
-<span class="sd">    y genera un mapa de intensidad de píxeles.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
     
     <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;El DataFrame está vacío.&quot;</span><span class="p">)</span>
